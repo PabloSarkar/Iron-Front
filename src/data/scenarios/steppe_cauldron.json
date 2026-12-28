@@ -1,0 +1,541 @@
+{
+ "id": "steppe_cauldron",
+ "name": "The Steppe Cauldron",
+ "subtitle": "Winter 1943 — Closing the Ring",
+ "briefing": "An Axis salient juts deep into the steppe, anchored on the port of Varnograd and the Tyrlov tractor works. Strike from north and east, cut the roads, and close the ring. Encircled enemies lose supply and morale every turn — use that. Enemy battleships cover the coast: bring anti-air and watch the shoreline.",
+ "year": 1943,
+ "turnLimit": 26,
+ "starTurns": [
+  15,
+  20,
+  26
+ ],
+ "playerFaction": "allies",
+ "victory": {
+  "attacker": "allies"
+ },
+ "weather": [
+  "snow",
+  "overcast",
+  "snow",
+  "clear",
+  "clear",
+  "overcast",
+  "snow",
+  "fog",
+  "clear",
+  "overcast",
+  "snow",
+  "clear"
+ ],
+ "factions": {
+  "axis": {
+   "nation": "germany",
+   "supply": 350,
+   "generals": [
+    "gen_adler",
+    "gen_reinholt",
+    "gen_vogt"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "heavy_tank",
+     "cost": 300,
+     "specialForce": "sf_tiger"
+    },
+    {
+     "id": "r2",
+     "unitType": "rifle_infantry",
+     "cost": 60
+    },
+    {
+     "id": "r3",
+     "unitType": "at_gun",
+     "cost": 80
+    },
+    {
+     "id": "r4",
+     "unitType": "medium_tank",
+     "cost": 150
+    },
+    {
+     "id": "r5",
+     "unitType": "assault_engineers",
+     "cost": 200,
+     "specialForce": "sf_brandenburg"
+    }
+   ]
+  },
+  "allies": {
+   "nation": "ussr",
+   "supply": 450,
+   "generals": [
+    "gen_orlov",
+    "gen_volkova",
+    "gen_baranov"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "medium_tank",
+     "cost": 150
+    },
+    {
+     "id": "r2",
+     "unitType": "medium_tank",
+     "cost": 150
+    },
+    {
+     "id": "r3",
+     "unitType": "rifle_infantry",
+     "cost": 60
+    },
+    {
+     "id": "r4",
+     "unitType": "rifle_infantry",
+     "cost": 160,
+     "specialForce": "sf_guards"
+    },
+    {
+     "id": "r5",
+     "unitType": "rocket_artillery",
+     "cost": 300,
+     "specialForce": "sf_katyusha"
+    },
+    {
+     "id": "r6",
+     "unitType": "heavy_tank",
+     "cost": 240
+    }
+   ]
+  }
+ },
+ "map": {
+  "width": 40,
+  "height": 30,
+  "rows": [
+   ".....,,,,,fffh~hh.,,,w............,,..,f",
+   "...,,,,,,ffffh~hh.,,,,.........+++...,,,",
+   "....,,..,,,,,fh~...+++++++++++++h.+....,",
+   "....,.......hhh~h.Fh,,,........hh.+....,",
+   "......C......hh~hh+fh,,........hh..+...,",
+   ".,....+......hh~.+,f,,.....hh,hhh..C+..,",
+   ".,.....+......hh~+,,,,......hhhhhhhhh+..",
+   ".......+....hhh+=~,,,,,....hfffhhhhh+...",
+   "........+...hff+~+~~,,,....,,fffhhhhh+..",
+   "........+,,,f,+~,+h~~~.....,ffC++++++.~~",
+   ".........+,,ff+~,,++++~~...,,hhh,...=~~.",
+   "........,+++++~,,,...+.~~~~~,hhh~~~~+...",
+   "........,,+,,,~,,,....+,,,hh~~~~~...+...",
+   "..,,,,.,,,C,,~,,,.....X,,hhhh,,,....+...",
+   "....,,,w,,,+,~,,,,.....+,hfhhf,,,....C..",
+   "...,,,,,,,,+.~,,,,....,+ffhhhf,,,.......",
+   "....,,,,,,,,+.~..++.....+Fhhhhf,,.......",
+   ",.,,,,,,,...+.~.+h+......+hhhhh.........",
+   ",h,,.........+~h+hhC++++++hhhhh..hmmm...",
+   "hhh......+++++=+hhhf,,,.+.hhhh...mmmm.h,",
+   "hhh......+.....~hhhh,,,.++++Chh..mmhm,,,",
+   "fh......+.....~hhhhf,,,+hhhhhhh..mmmm.,,",
+   "fhh.....C...bb~bbbbf,,,+hhhhhhh.........",
+   "bh,.bbbbbbbbsssbssbbb.C,ff,bbbbbbbbbbb..",
+   "sbbbbssbsssssssssssssbbbbbbbssssssbsssbb",
+   "ssssssssssssssssssssssssssssssssssssssss",
+   "ssssssssssssssssssssssssssssssssssssssss",
+   "ssssssssssssssssssssssssssssssssssssssss",
+   "ssssssssssssssssssssssssssssssssssssssss",
+   "ssssssssssssssssssssssssssssssssssssssss"
+  ],
+  "elevation": [
+   "0000000000111201100000000000000000000001",
+   "0000000001111101100000000000000000000000",
+   "0000000000000110000000000000000010000000",
+   "0000000000001110100100000000000110000000",
+   "0000000000000110110110000000000110000000",
+   "0000000000000110000100000001101210000000",
+   "0000000000000011000000000000111211111000",
+   "0000000000001110000000000001111212220000",
+   "0000000000001110000000000000011111111000",
+   "0000000000001000001000000000111100000000",
+   "0000000000001100000000000000011100000000",
+   "0000000000000000000000000000011100000000",
+   "0000000000000000000000000011000000000000",
+   "0000000000000000000000000111100000000000",
+   "0000000000000000000000000111110000000000",
+   "0000000000000000000000001111110000000000",
+   "0000000000000000000000000111111000000000",
+   "0000000000000000010000000012221000000000",
+   "0100000000000001011000000012221002333000",
+   "2110000000000000111100000012210003333010",
+   "1110000000000000111100000011121003323000",
+   "1100000000000001212100001112211003333000",
+   "1110000000000000000100001111211000000000",
+   "0100000000000000000000001100000000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000000000000000"
+  ],
+  "owners": [
+   "........................................",
+   "........................................",
+   "........................................",
+   "..................l.....................",
+   "......l.................................",
+   "...................................l....",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "......................a.................",
+   ".....................................l..",
+   "........................................",
+   ".........................a..............",
+   "........................................",
+   "...................a....................",
+   "........................................",
+   "............................a...........",
+   "........................................",
+   "........a...............................",
+   "......................a.................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................"
+  ],
+  "names": [
+   {
+    "col": 22,
+    "row": 23,
+    "name": "Varnograd"
+   },
+   {
+    "col": 25,
+    "row": 16,
+    "name": "Tyrlov Works"
+   },
+   {
+    "col": 19,
+    "row": 18,
+    "name": "Belaya"
+   },
+   {
+    "col": 28,
+    "row": 20,
+    "name": "Kursa"
+   },
+   {
+    "col": 22,
+    "row": 13,
+    "name": "Redoubt Ostrov"
+   },
+   {
+    "col": 8,
+    "row": 22,
+    "name": "Port Selin"
+   },
+   {
+    "col": 6,
+    "row": 4,
+    "name": "Zarya"
+   },
+   {
+    "col": 18,
+    "row": 3,
+    "name": "Volokh"
+   },
+   {
+    "col": 35,
+    "row": 5,
+    "name": "Gorodets"
+   },
+   {
+    "col": 37,
+    "row": 14,
+    "name": "Stanitsa"
+   },
+   {
+    "col": 10,
+    "row": 13,
+    "name": "Krasny Yar"
+   },
+   {
+    "col": 30,
+    "row": 9,
+    "name": "Ivanka"
+   }
+  ],
+  "objectives": [
+   {
+    "col": 22,
+    "row": 23
+   },
+   {
+    "col": 25,
+    "row": 16
+   },
+   {
+    "col": 19,
+    "row": 18
+   }
+  ]
+ },
+ "units": [
+  {
+   "type": "medium_tank",
+   "col": 17,
+   "row": 6,
+   "faction": "allies",
+   "general": "gen_baranov"
+  },
+  {
+   "type": "medium_tank",
+   "col": 19,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "light_tank",
+   "col": 21,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 15,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 20,
+   "row": 8,
+   "faction": "allies",
+   "general": "gen_orlov"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 23,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "assault_engineers",
+   "col": 18,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "rocket_artillery",
+   "col": 18,
+   "row": 5,
+   "faction": "allies",
+   "general": "gen_volkova",
+   "specialForce": "sf_katyusha"
+  },
+  {
+   "type": "field_howitzer",
+   "col": 21,
+   "row": 5,
+   "faction": "allies"
+  },
+  {
+   "type": "aa_gun",
+   "col": 19,
+   "row": 4,
+   "faction": "allies"
+  },
+  {
+   "type": "armored_car",
+   "col": 11,
+   "row": 10,
+   "faction": "allies"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 9,
+   "row": 12,
+   "faction": "allies"
+  },
+  {
+   "type": "heavy_tank",
+   "col": 34,
+   "row": 13,
+   "faction": "allies"
+  },
+  {
+   "type": "medium_tank",
+   "col": 32,
+   "row": 10,
+   "faction": "allies"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 33,
+   "row": 15,
+   "faction": "allies",
+   "specialForce": "sf_guards"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 32,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "tank_destroyer",
+   "col": 35,
+   "row": 16,
+   "faction": "allies"
+  },
+  {
+   "type": "field_howitzer",
+   "col": 36,
+   "row": 12,
+   "faction": "allies"
+  },
+  {
+   "type": "armored_car",
+   "col": 31,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 22,
+   "row": 13,
+   "faction": "axis",
+   "general": "gen_vogt"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 18,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "at_gun",
+   "col": 20,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 25,
+   "row": 13,
+   "faction": "axis"
+  },
+  {
+   "type": "medium_tank",
+   "col": 24,
+   "row": 15,
+   "faction": "axis",
+   "general": "gen_adler"
+  },
+  {
+   "type": "heavy_tank",
+   "col": 26,
+   "row": 17,
+   "faction": "axis",
+   "specialForce": "sf_tiger"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 28,
+   "row": 15,
+   "faction": "axis"
+  },
+  {
+   "type": "at_gun",
+   "col": 29,
+   "row": 17,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 28,
+   "row": 20,
+   "faction": "axis"
+  },
+  {
+   "type": "field_howitzer",
+   "col": 21,
+   "row": 17,
+   "faction": "axis",
+   "general": "gen_reinholt"
+  },
+  {
+   "type": "field_howitzer",
+   "col": 25,
+   "row": 19,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 19,
+   "row": 18,
+   "faction": "axis"
+  },
+  {
+   "type": "tank_destroyer",
+   "col": 17,
+   "row": 16,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 22,
+   "row": 23,
+   "faction": "axis"
+  },
+  {
+   "type": "aa_gun",
+   "col": 23,
+   "row": 21,
+   "faction": "axis"
+  },
+  {
+   "type": "light_tank",
+   "col": 13,
+   "row": 16,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 8,
+   "row": 22,
+   "faction": "axis"
+  },
+  {
+   "type": "rifle_infantry",
+   "col": 11,
+   "row": 18,
+   "faction": "axis"
+  },
+  {
+   "type": "battleship",
+   "col": 20,
+   "row": 27,
+   "faction": "axis"
+  },
+  {
+   "type": "destroyer",
+   "col": 27,
+   "row": 26,
+   "faction": "axis"
+  },
+  {
+   "type": "destroyer",
+   "col": 33,
+   "row": 27,
+   "faction": "allies"
+  }
+ ]
+}

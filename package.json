@@ -1,0 +1,77 @@
+{
+  "name": "iron-front",
+  "productName": "Iron Front",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Iron Front: a WW2 tactical hex-strategy game for desktop.",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "gen:maps": "node --experimental-strip-types scripts/gen-maps.ts",
+    "electron:build-main": "node scripts/build-electron.mjs",
+    "electron:dev": "npm run electron:build-main && cross-env IRONFRONT_DEV_URL=http://localhost:5173 electron .",
+    "dist": "npm run build && npm run electron:build-main && electron-builder"
+  },
+  "dependencies": {
+    "pixi.js": "^8.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.1.1"
+  },
+  "optionalDependencies": {
+    "steamworks.js": "^0.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cross-env": "^7.0.3",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "build": {
+    "appId": "com.ironfront.game",
+    "productName": "Iron Front",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/steamworks.js/**/*"
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "dir",
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.strategy-games"
+    }
+  }
+}

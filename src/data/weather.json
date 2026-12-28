@@ -1,0 +1,7 @@
+{
+  "clear":    { "name": "Clear",    "wheeledPenalty": 0, "landPenalty": 0, "visionMod": 0,  "airStrikesAllowed": true,  "damageMul": 1.0 },
+  "overcast": { "name": "Overcast", "wheeledPenalty": 0, "landPenalty": 0, "visionMod": -1, "airStrikesAllowed": true,  "damageMul": 1.0 },
+  "rain":     { "name": "Rain",     "wheeledPenalty": 1, "landPenalty": 0, "visionMod": -1, "airStrikesAllowed": false, "damageMul": 0.9 },
+  "snow":     { "name": "Snow",     "wheeledPenalty": 1, "landPenalty": 1, "visionMod": -1, "airStrikesAllowed": false, "damageMul": 0.85 },
+  "fog":      { "name": "Fog",      "wheeledPenalty": 0, "landPenalty": 0, "visionMod": -2, "airStrikesAllowed": false, "damageMul": 0.95 }
+}
