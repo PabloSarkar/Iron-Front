@@ -88,8 +88,9 @@ export function createGame(scenario: ScenarioDef, opts: NewGameOptions = {}): Ga
       reconThisTurn: 0,
       reconRevealed: [],
       reserves: fd.reserves.map((r) => ({ ...r })),
+      coNations: fd.coNations ? [...fd.coNations] : undefined,
     };
-    for (const g of fd.generals) generals[g] = createGeneralState(g);
+    for (const g of fd.generals) generals[g] = createGeneralState(g, f);
   }
   const state: GameState = {
     version: SAVE_VERSION,
@@ -450,7 +451,7 @@ export function applyCommand(state: GameState, cmd: Command, rt: ScenarioRuntime
       const u = state.units[cmd.unitId];
       const gd = GENERALS[cmd.generalId];
       if (!g || !u || !gd || u.faction !== state.activeFaction) return fail('Invalid assignment.');
-      if (state.factions[u.faction].nation !== gd.nation) return fail('General serves a different nation.');
+      if (unitType(u.type).nation !== gd.nation) return fail(`${gd.name} can only command units of his own nation.`);
       if (g.retreated) return fail('This general has retreated from the front.');
       if (g.assignedUnit && state.units[g.assignedUnit]) return fail('General already commands a unit.');
       if (u.generalId) return fail('Unit already has a commander.');
@@ -467,7 +468,7 @@ export function applyCommand(state: GameState, cmd: Command, rt: ScenarioRuntime
       const g = state.generals[cmd.generalId];
       if (!g) return fail('Unknown general.');
       const gd = GENERALS[cmd.generalId];
-      if (state.factions[state.activeFaction].nation !== gd.nation) return fail('Not your general.');
+      if ((g.faction ?? state.activeFaction) !== state.activeFaction || !gd) return fail('Not your general.');
       const r = learnSkill(state, cmd.generalId, cmd.skillId);
       if (!r.ok) return fail(r.reason);
       events.push({ type: 'skillLearned', generalId: g.id, skillId: cmd.skillId });
@@ -479,7 +480,7 @@ export function applyCommand(state: GameState, cmd: Command, rt: ScenarioRuntime
       const sf = SPECIAL_FORCES[cmd.specialForceId];
       if (!u || !sf || u.faction !== state.activeFaction) return fail('Invalid attachment.');
       if (u.specialForceId) return fail('Unit already has special forces attached.');
-      if (sf.nation !== 'any' && sf.nation !== fac.nation) return fail('Wrong nation.');
+      if (sf.nation !== 'any' && sf.nation !== unitType(u.type).nation) return fail('Wrong nation.');
       if (!sf.attachTo.includes(unitType(u.type).category)) return fail('Incompatible unit type.');
       if (!u.inSupply) return fail('Unit must be in supply.');
       if (u.moved || u.attacked) return fail('Unit must be fresh this turn.');

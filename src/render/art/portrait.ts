@@ -7,8 +7,11 @@ import { mulberry } from '../../core/rng';
 import type { GeneralDef, NationId } from '../../core/types';
 
 const UNIFORM: Record<NationId, { coat: string; cap: string; band: string; badge: string; bg: [string, string] }> = {
-  germany: { coat: '#5b6157', cap: '#4f554c', band: '#2c2f2a', badge: '#c9c3a8', bg: ['#3b4450', '#1b2027'] },
-  ussr: { coat: '#7a7146', cap: '#6d6a40', band: '#8c2a22', badge: '#d8b24a', bg: ['#5a2420', '#211110'] },
+  // General officers: field-grey with red/gold collar patches, dark-green cap band.
+  germany: { coat: '#5d6358', cap: '#5a6055', band: '#2f3a2e', badge: '#d6b354', bg: ['#3b4450', '#1b2027'] },
+  // Red Army generals (1940–43 pattern): khaki tunic, red cap band and collar tabs.
+  ussr: { coat: '#7a7146', cap: '#6d6a40', band: '#a3271f', badge: '#d8b24a', bg: ['#5a2420', '#211110'] },
+  romania: { coat: '#6f6446', cap: '#665c40', band: '#7b2a22', badge: '#d4b25a', bg: ['#2a3550', '#131826'] },
   usa: { coat: '#6a5e45', cap: '#5c5a3f', band: '#3a3628', badge: '#d9d4c3', bg: ['#2f4a35', '#141f16'] },
   uk: { coat: '#8a7a55', cap: '#77693f', band: '#7a2020', badge: '#cfc09a', bg: ['#5a4a2a', '#211b10'] },
 };
@@ -41,7 +44,7 @@ export function portraitDataUrl(gen: GeneralDef, size = 128): string {
   const scar = rnd() > 0.75;
   const hairCol = ['#2a2420', '#5a4030', '#8a7a6a', '#c8c0b0', '#6a4a2a'][Math.floor(rnd() * 5)];
   const capTilt = (rnd() - 0.5) * 0.08;
-  const female = gen.portrait.palette.endsWith(':f') || ['gen_vogt', 'gen_volkova'].includes(gen.id);
+  const female = gen.portrait.palette.endsWith(':f');
 
   // Shoulders / coat
   g.fillStyle = u.coat;

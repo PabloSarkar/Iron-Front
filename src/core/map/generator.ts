@@ -21,7 +21,9 @@ export interface GenParams {
   width: number;
   height: number;
   /** Sea along an edge, `depth` tiles deep (with noise). */
-  sea?: { edge: 'north' | 'south' | 'west' | 'east'; depth: number };
+  sea?: { edge: 'north' | 'south' | 'west' | 'east'; depth: number; wobble?: number };
+  /** Inland lakes as [col, row, radius] (water tiles, no beach). */
+  lakes?: [number, number, number][];
   /** Rivers as polylines of offset [col,row] control points. */
   rivers?: [number, number][][];
   settlements: GenSettlement[];
@@ -164,7 +166,7 @@ export function generateMap(p: GenParams): GenOutput {
         const along = p.sea.edge === 'north' || p.sea.edge === 'south' ? c : r;
         const depthPos =
           p.sea.edge === 'north' ? r : p.sea.edge === 'south' ? H - 1 - r : p.sea.edge === 'west' ? c : W - 1 - c;
-        const wobble = (fbm(along / 6, 3.3, p.seed + 55) - 0.5) * 5;
+        const wobble = (fbm(along / 6, 3.3, p.seed + 55) - 0.5) * (p.sea.wobble ?? 5);
         if (depthPos < p.sea.depth + wobble) {
           T[r][c] = 's';
           E[r][c] = 0;
@@ -180,6 +182,19 @@ export function generateMap(p: GenParams): GenOutput {
         });
         if (nearSea) {
           T[r][c] = 'b';
+          E[r][c] = 0;
+        }
+      }
+  }
+
+  // 2b) Lakes.
+  for (const [lc, lr, rad] of p.lakes ?? []) {
+    const center = toAxial(lc, lr);
+    for (let r = 0; r < H; r++)
+      for (let c = 0; c < W; c++) {
+        const d = axialDist(toAxial(c, r), center);
+        if (d <= rad - 1 || (d <= rad && hash(c, r, p.seed + 91) > 0.45)) {
+          T[r][c] = 's';
           E[r][c] = 0;
         }
       }

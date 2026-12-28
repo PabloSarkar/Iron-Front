@@ -1,0 +1,752 @@
+{
+ "id": "uranus_1942",
+ "name": "Operation Uranus",
+ "subtitle": "Stalingrad, November 1942",
+ "date": "19–23 November 1942",
+ "season": "winter",
+ "briefing": "The 6th Army is bogged down in the ruins of Stalingrad, and its flanks are held by thinly spread Romanian armies with few anti-tank guns. Strike from the Serafimovich and Kletskaya bridgeheads in the north and from the lake country in the south. Take Perelazovsky, the Don bridge at Kalach, Sovetsky and Abganerovo to close the ring before the panzers can react.",
+ "history": "Uranus opened in freezing fog on 19 November 1942. On 23 November the 4th Tank Corps and 4th Mechanized Corps met near Sovetsky, trapping about 300,000 Axis troops.",
+ "year": 1942,
+ "ruins": [
+  "Tractor Factory",
+  "Krasny Oktyabr",
+  "Stalingrad",
+  "Gumrak"
+ ],
+ "turnLimit": 24,
+ "starTurns": [
+  14,
+  19,
+  24
+ ],
+ "playerFaction": "allies",
+ "victory": {
+  "attacker": "allies"
+ },
+ "weather": [
+  "fog",
+  "snow",
+  "overcast",
+  "fog",
+  "snow",
+  "overcast",
+  "clear",
+  "snow",
+  "overcast",
+  "fog",
+  "clear",
+  "snow"
+ ],
+ "factions": {
+  "axis": {
+   "nation": "germany",
+   "coNations": [
+    "romania"
+   ],
+   "supply": 300,
+   "generals": [
+    "gen_paulus",
+    "gen_hoth",
+    "gen_heim",
+    "gen_dumitrescu",
+    "gen_constantinescu"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "de_pz4f2",
+     "cost": 165
+    },
+    {
+     "id": "r2",
+     "unitType": "de_stug3f",
+     "cost": 160
+    },
+    {
+     "id": "r3",
+     "unitType": "de_pak40",
+     "cost": 95
+    },
+    {
+     "id": "r4",
+     "unitType": "de_schuetzen",
+     "cost": 60
+    },
+    {
+     "id": "r5",
+     "unitType": "ro_infanterie",
+     "cost": 50
+    }
+   ]
+  },
+  "allies": {
+   "nation": "ussr",
+   "supply": 450,
+   "generals": [
+    "gen_vatutin",
+    "gen_romanenko",
+    "gen_rokossovsky",
+    "gen_yeryomenko"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "su_t34",
+     "cost": 155
+    },
+    {
+     "id": "r2",
+     "unitType": "su_t34",
+     "cost": 285,
+     "specialForce": "sf_filippov"
+    },
+    {
+     "id": "r3",
+     "unitType": "su_kv1",
+     "cost": 240
+    },
+    {
+     "id": "r4",
+     "unitType": "su_strelki",
+     "cost": 155,
+     "specialForce": "sf_guards"
+    },
+    {
+     "id": "r5",
+     "unitType": "su_bm13",
+     "cost": 290,
+     "specialForce": "sf_katyusha"
+    },
+    {
+     "id": "r6",
+     "unitType": "su_zis3",
+     "cost": 100
+    }
+   ]
+  }
+ },
+ "map": {
+  "width": 40,
+  "height": 30,
+  "rows": [
+   "hhh.,w....,.hhhhhh.hhhh,,,........,.bsss",
+   "hh..,.......hhhh.hh.hh.,,,..........bsss",
+   "hhh.,,.......hhh........,,.........,bsss",
+   "h...,,.......hh.......h.,,,,......,wbsss",
+   "...,,,,,...............h,,f,,......wbsss",
+   "h.,,,,C,,..............,fffhh....wwwbsss",
+   "~~~~,,+,.............h...fhhhh...,,,bsss",
+   ",..~~~=~~~....C+++++hh.hhhhhhh,,,,,,bsss",
+   ",,..,,,+..~~~~+.....+...hhhhhf,,,,,,Fsss",
+   ",......+.....=~.....+..hhhhhh,,,,..+bsss",
+   ",,,.....+....+.~~....X...h..h,,,,,.++sss",
+   ",,.~....+...+...~~..+.......+++,,+++Fsss",
+   ",,,,~~...+..X.....~,+,.....,+fhC++ww+sss",
+   "ff,,.~~h.C..+.....~,+,,...hf+hh.,www+sss",
+   "fff,,,.~~+...+...,,~~+,,f,++Chh....wCsss",
+   "hfh,,,,.~+++++++++++~+,,,+fhhh.....+bsss",
+   "hhfff,,..=.......,+,+~+,,+,ffh.....w+sss",
+   "hfhhh,..+~......,,+++=C++hhfhhhh,..+bsss",
+   "hhhhh,..C.~~....,,+,,~,+hChhhhhh...+bsss",
+   "hh.......,,~,.,,,+,,~,+,hhfhhhh....Cbsss",
+   "hh,.,....,,,~~...+,~~,+,hhhhhh..s..+bsss",
+   "hh.......,,,,~~,+,~,f+fhhhhhhh.s..+.bsss",
+   "hh...........,,~=,~,,,+hhhhhhh.s..+.bsss",
+   "h............,,+~~....+hhhhhh..sss+.bsss",
+   "h............,,C~~.....+hhh....sss+Fbsss",
+   "h...........w,,~,,....+++++C++sss+..bsss",
+   "h............w,~,,....+.......++++..bsss",
+   "hh...........~~.,,...+.......ss.....bsss",
+   "hh...........~.......X.........s....bsss",
+   "h...........~.......................bsss"
+  ],
+  "elevation": [
+   "2210000000001121110112100000000000000000",
+   "2100000000001121011011000000000000000000",
+   "2110000000000111000000000000000000000000",
+   "1000000000000110000000100000000000000000",
+   "0000000000000000000000010010000000000000",
+   "1000000000000000000000001111100000000000",
+   "0000000000000000000001000111110000000000",
+   "0000000000000000000011011111110000000000",
+   "0000000000000000000000001111110000000000",
+   "0000000000000000000000011111100000000000",
+   "0000000000000000000000000100100000000000",
+   "0000000000000000000000000000000000000000",
+   "0000000000000000000000000000011000000000",
+   "1100000100000000000000000011111000000000",
+   "1110000000000000000000001001111000000000",
+   "2110000000000000000000000011110000000000",
+   "2211100000000000000000000001110000000000",
+   "2112100000000000000000000111111100000000",
+   "2211100000000000000000001111111100000000",
+   "2100000000000000000000001111111000000000",
+   "2100000000000000000000001111110000000000",
+   "2100000000000000000011112111110000000000",
+   "1100000000000000000000011221110000000000",
+   "1000000000000000000000012211100000000000",
+   "1000000000000000000000001110000000000000",
+   "1000000000000000000000000000000000000000",
+   "1000000000000000000000000000000000000000",
+   "1100000000000000000000000000000000000000",
+   "2100000000000000000000000000000000000000",
+   "1000000000000000000000000000000000000000"
+  ],
+  "owners": [
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "......l.................................",
+   "........................................",
+   "..............l.........................",
+   "....................................a...",
+   "........................................",
+   ".....................a..................",
+   "....................................a...",
+   "............a..................a........",
+   ".........a..............................",
+   "............................a.......a...",
+   "........................................",
+   "........................................",
+   "......................a.................",
+   "........a................a..............",
+   "...................................l....",
+   "........................................",
+   "........................................",
+   "........................................",
+   "........................................",
+   "...............a...................l....",
+   "...........................a............",
+   "........................................",
+   "........................................",
+   ".....................a..................",
+   "........................................"
+  ],
+  "names": [
+   {
+    "col": 6,
+    "row": 5,
+    "name": "Serafimovich"
+   },
+   {
+    "col": 14,
+    "row": 7,
+    "name": "Kletskaya"
+   },
+   {
+    "col": 12,
+    "row": 12,
+    "name": "Raspopinskaya"
+   },
+   {
+    "col": 9,
+    "row": 13,
+    "name": "Perelazovsky"
+   },
+   {
+    "col": 22,
+    "row": 17,
+    "name": "Kalach-na-Donu"
+   },
+   {
+    "col": 25,
+    "row": 18,
+    "name": "Sovetsky"
+   },
+   {
+    "col": 27,
+    "row": 25,
+    "name": "Abganerovo"
+   },
+   {
+    "col": 8,
+    "row": 18,
+    "name": "Surovikino"
+   },
+   {
+    "col": 21,
+    "row": 10,
+    "name": "Vertyachy"
+   },
+   {
+    "col": 28,
+    "row": 14,
+    "name": "Karpovka"
+   },
+   {
+    "col": 31,
+    "row": 12,
+    "name": "Gumrak"
+   },
+   {
+    "col": 36,
+    "row": 8,
+    "name": "Tractor Factory"
+   },
+   {
+    "col": 36,
+    "row": 11,
+    "name": "Krasny Oktyabr"
+   },
+   {
+    "col": 36,
+    "row": 14,
+    "name": "Stalingrad"
+   },
+   {
+    "col": 35,
+    "row": 19,
+    "name": "Beketovka"
+   },
+   {
+    "col": 35,
+    "row": 24,
+    "name": "Krasnoarmeysk"
+   },
+   {
+    "col": 15,
+    "row": 24,
+    "name": "Nizhne-Chirskaya"
+   },
+   {
+    "col": 21,
+    "row": 28,
+    "name": "Kotelnikovo Road"
+   }
+  ],
+  "objectives": [
+   {
+    "col": 9,
+    "row": 13
+   },
+   {
+    "col": 22,
+    "row": 17
+   },
+   {
+    "col": 25,
+    "row": 18
+   },
+   {
+    "col": 27,
+    "row": 25
+   }
+  ]
+ },
+ "units": [
+  {
+   "type": "su_t34",
+   "col": 6,
+   "row": 8,
+   "faction": "allies",
+   "general": "gen_romanenko"
+  },
+  {
+   "type": "su_t34",
+   "col": 8,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t34",
+   "col": 4,
+   "row": 8,
+   "faction": "allies",
+   "general": "gen_vatutin"
+  },
+  {
+   "type": "su_kv1",
+   "col": 10,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t70",
+   "col": 4,
+   "row": 6,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 5,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 9,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 2,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_sapery",
+   "col": 7,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_bm13",
+   "col": 6,
+   "row": 5,
+   "faction": "allies",
+   "specialForce": "sf_katyusha"
+  },
+  {
+   "type": "su_m30",
+   "col": 8,
+   "row": 5,
+   "faction": "allies"
+  },
+  {
+   "type": "su_m30",
+   "col": 4,
+   "row": 5,
+   "faction": "allies"
+  },
+  {
+   "type": "su_61k",
+   "col": 7,
+   "row": 4,
+   "faction": "allies"
+  },
+  {
+   "type": "su_ba10",
+   "col": 1,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_ml20",
+   "col": 14,
+   "row": 6,
+   "faction": "allies",
+   "general": "gen_rokossovsky"
+  },
+  {
+   "type": "su_strelki",
+   "col": 14,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 16,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t34",
+   "col": 15,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t70",
+   "col": 17,
+   "row": 10,
+   "faction": "allies"
+  },
+  {
+   "type": "su_zis3",
+   "col": 12,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t34",
+   "col": 33,
+   "row": 20,
+   "faction": "allies",
+   "general": "gen_yeryomenko"
+  },
+  {
+   "type": "su_t34",
+   "col": 34,
+   "row": 22,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t70",
+   "col": 33,
+   "row": 26,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 33,
+   "row": 18,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 32,
+   "row": 22,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 34,
+   "row": 25,
+   "faction": "allies"
+  },
+  {
+   "type": "su_bm13",
+   "col": 36,
+   "row": 21,
+   "faction": "allies"
+  },
+  {
+   "type": "su_m30",
+   "col": 36,
+   "row": 18,
+   "faction": "allies"
+  },
+  {
+   "type": "su_ba10",
+   "col": 32,
+   "row": 27,
+   "faction": "allies"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 9,
+   "row": 13,
+   "faction": "axis",
+   "general": "gen_dumitrescu"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 4,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 7,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 10,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 12,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 15,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_schneider47",
+   "col": 6,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_schneider47",
+   "col": 13,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_skoda100",
+   "col": 7,
+   "row": 13,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_skoda100",
+   "col": 13,
+   "row": 14,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_r2",
+   "col": 10,
+   "row": 15,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_r2",
+   "col": 11,
+   "row": 16,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pz4f2",
+   "col": 12,
+   "row": 16,
+   "faction": "axis",
+   "general": "gen_heim"
+  },
+  {
+   "type": "de_pz38t",
+   "col": 14,
+   "row": 15,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pz38t",
+   "col": 8,
+   "row": 16,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 36,
+   "row": 14,
+   "faction": "axis",
+   "general": "gen_paulus"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 36,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pioniere",
+   "col": 36,
+   "row": 8,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pioniere",
+   "col": 35,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 31,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 21,
+   "row": 10,
+   "faction": "axis"
+  },
+  {
+   "type": "de_stug3f",
+   "col": 33,
+   "row": 13,
+   "faction": "axis"
+  },
+  {
+   "type": "de_stug3f",
+   "col": 19,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pz3l",
+   "col": 28,
+   "row": 14,
+   "faction": "axis"
+  },
+  {
+   "type": "de_sfh18",
+   "col": 33,
+   "row": 10,
+   "faction": "axis"
+  },
+  {
+   "type": "de_lefh18",
+   "col": 32,
+   "row": 15,
+   "faction": "axis"
+  },
+  {
+   "type": "de_flak36",
+   "col": 30,
+   "row": 13,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pak40",
+   "col": 22,
+   "row": 17,
+   "faction": "axis"
+  },
+  {
+   "type": "de_flak38",
+   "col": 25,
+   "row": 18,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pz3l",
+   "col": 29,
+   "row": 19,
+   "faction": "axis",
+   "general": "gen_hoth"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 29,
+   "row": 17,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 30,
+   "row": 22,
+   "faction": "axis",
+   "general": "gen_constantinescu"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 29,
+   "row": 24,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 27,
+   "row": 25,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_infanterie",
+   "col": 31,
+   "row": 18,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_schneider47",
+   "col": 28,
+   "row": 22,
+   "faction": "axis"
+  },
+  {
+   "type": "ro_skoda100",
+   "col": 26,
+   "row": 23,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pak40",
+   "col": 30,
+   "row": 16,
+   "faction": "axis"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import { useStore } from '../../state/store';
 import { Button } from '../components/Button';
 import { Portrait } from '../components/Portrait';
 
-const NATION_NAME = { germany: 'Germany', ussr: 'Soviet Union', usa: 'United States', uk: 'United Kingdom' } as const;
+const NATION_NAME = { germany: 'Germany', ussr: 'Soviet Union', usa: 'United States', uk: 'United Kingdom', romania: 'Romania' } as const;
 
 export function ScenarioSelect() {
   const set = useStore((s) => s.set);
@@ -42,15 +42,17 @@ export function ScenarioSelect() {
           })}
         </div>
         <div className="panel scenario-detail">
-          <div className="scenario-year">{scen.year}</div>
+          <div className="scenario-year">{scen.date}</div>
           <h1>{scen.name}</h1>
           <h3>{scen.subtitle}</h3>
           <p className="briefing">{scen.briefing}</p>
+          {scen.history && <p className="history-note">{scen.history}</p>}
           <div className="side-pick">
             <span className="label">Command:</span>
             {(['axis', 'allies'] as FactionId[]).map((f) => (
               <button key={f} className={`side-btn ${f} ${side === f ? 'active' : ''}`} onClick={() => setSide(f)}>
                 {NATION_NAME[scen.factions[f].nation]}
+                {scen.factions[f].coNations?.map((n) => ` & ${NATION_NAME[n]}`).join('')}
                 <small>{scen.victory.attacker === f ? 'Attacker' : 'Defender'}</small>
               </button>
             ))}

@@ -18,6 +18,8 @@ import { TerrainLayer } from './layers/TerrainLayer';
 import { UnitLayer, type UnitView } from './layers/UnitLayer';
 import { WeatherLayer } from './layers/WeatherLayer';
 import { hexToWorldOnMap, mapWorldBounds, worldToHex, HEX_W } from './layout';
+import { strSeed } from './art/noise';
+import { SCENARIOS } from '../data/scenarios';
 
 export interface RendererCallbacks {
   onHover(h: Hex | null): void;
@@ -50,7 +52,6 @@ export class GameRenderer {
   private drag: { x: number; y: number; moved: boolean; button: number } | null = null;
   private lastHover = '';
   private disposers: (() => void)[] = [];
-  private winter = false;
   settings: RenderSettings = { animationSpeed: 1, showGrid: false, edgeScroll: true, particleDensity: 1 };
 
   constructor(
@@ -112,8 +113,13 @@ export class GameRenderer {
   /** Full rebuild for a new mission. */
   load(state: GameState, visible: Set<string> | null): void {
     this.state = state;
-    this.winter = ['snow'].includes(state.weather) || state.scenarioId.includes('steppe');
-    this.terrain.build(state.map, this.winter);
+    const scen = SCENARIOS[state.scenarioId];
+    const season = scen?.season ?? 'summer';
+    this.terrain.build(
+      state.map,
+      { season, seed: strSeed(state.scenarioId), ruins: scen?.ruins },
+      { axis: state.factions.axis.nation, allies: state.factions.allies.nation },
+    );
     this.overlay.setMap(state.map);
     const b = mapWorldBounds(state.map);
     this.camera.bounds = b;
@@ -209,8 +215,8 @@ export class GameRenderer {
         const d = this.view(ev.defenderId);
         const au = st.units[ev.attackerId];
         const du = st.units[ev.defenderId];
-        const atType = unitType(a?.unit.type ?? au?.type ?? 'rifle_infantry');
-        const dfType = unitType(d?.unit.type ?? du?.type ?? 'rifle_infantry');
+        const atType = unitType(a?.unit.type ?? au?.type ?? 'de_schuetzen');
+        const dfType = unitType(d?.unit.type ?? du?.type ?? 'de_schuetzen');
         const aPos = hexToWorldOnMap(st.map, ev.from);
         const dPos = hexToWorldOnMap(st.map, ev.to);
         const visible = this.isVisible(a) || this.isVisible(d);
@@ -441,6 +447,8 @@ export class GameRenderer {
     // Ambient emitters: chimney smoke, damaged-unit smoke trails.
     if (Math.random() < 0.25 * this.settings.particleDensity) {
       for (const c of this.terrain.chimneys) if (Math.random() < 0.3 && this.onScreen(c.x, c.y, -40)) this.fx.particles.chimneySmoke(c.x, c.y);
+      // Burning ruins: thick black smoke columns.
+      for (const f of this.terrain.fires) if (Math.random() < 0.35 && this.onScreen(f.x, f.y, -60)) this.fx.particles.damageSmoke(f.x, f.y, true);
     }
     for (const v of this.units.views.values()) {
       if (!v.container.visible) continue;

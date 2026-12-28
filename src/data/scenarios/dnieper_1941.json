@@ -1,0 +1,439 @@
+{
+ "id": "dnieper_1941",
+ "name": "The Dnieper Line",
+ "subtitle": "Mogilev, July 1941",
+ "date": "10–26 July 1941",
+ "season": "summer",
+ "briefing": "Panzergruppe 2 has reached the Dnieper. Soviet reserves are digging in along the east bank, and the 172nd Rifle Division has turned Mogilev into a fortress. Force crossings at Shklov and Stary Bykhov, take Mogilev, and drive on to the rail junction at Chausy before the Western Front can recover. Bring the heavy howitzers forward: the KV-1 and T-34 are nearly immune to the 3.7 cm Pak.",
+ "history": "Historically, XXIV and XLVI Panzer Corps crossed on 10–11 July. Bypassed Mogilev held until 26 July, and on 14 July the first Katyusha battery fired its salvo at Orsha, just to the north.",
+ "year": 1941,
+ "turnLimit": 16,
+ "starTurns": [
+  9,
+  12,
+  16
+ ],
+ "playerFaction": "axis",
+ "victory": {
+  "attacker": "axis"
+ },
+ "weather": [
+  "clear",
+  "clear",
+  "overcast",
+  "clear",
+  "rain",
+  "clear",
+  "clear",
+  "overcast",
+  "rain",
+  "clear",
+  "clear",
+  "fog"
+ ],
+ "factions": {
+  "axis": {
+   "nation": "germany",
+   "supply": 300,
+   "generals": [
+    "gen_guderian",
+    "gen_model"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "de_pz3h",
+     "cost": 130
+    },
+    {
+     "id": "r2",
+     "unitType": "de_schuetzen",
+     "cost": 170,
+     "specialForce": "sf_gd"
+    },
+    {
+     "id": "r3",
+     "unitType": "de_sfh18",
+     "cost": 165
+    },
+    {
+     "id": "r4",
+     "unitType": "de_pzjg1",
+     "cost": 100
+    },
+    {
+     "id": "r5",
+     "unitType": "de_pioniere",
+     "cost": 200,
+     "specialForce": "sf_brandenburg"
+    }
+   ]
+  },
+  "allies": {
+   "nation": "ussr",
+   "supply": 220,
+   "generals": [
+    "gen_timoshenko",
+    "gen_romanov"
+   ],
+   "reserves": [
+    {
+     "id": "r1",
+     "unitType": "su_strelki",
+     "cost": 55
+    },
+    {
+     "id": "r2",
+     "unitType": "su_45mm",
+     "cost": 55
+    },
+    {
+     "id": "r3",
+     "unitType": "su_bm13",
+     "cost": 150
+    },
+    {
+     "id": "r4",
+     "unitType": "su_kv1",
+     "cost": 240
+    },
+    {
+     "id": "r5",
+     "unitType": "su_bt7",
+     "cost": 85
+    }
+   ]
+  }
+ },
+ "map": {
+  "width": 26,
+  "height": 18,
+  "rows": [
+   "f.fhh~.ffffff~ffff........",
+   "ff.hh~ffhfff~ffff.........",
+   "fffhh~.ffffCf~ffffX.......",
+   "ff.hh~hhff+f~f...+........",
+   "fffhhh~hhf+f~f.f.+........",
+   "fff..~hhf+ff~f..+.........",
+   "ffC+++~h++fff~f++.........",
+   "fff..+=+hhff~f+ff.....C...",
+   "fff..+~.++++C=Ffff....+...",
+   "ff..h+~...+.~.++ff...+.f..",
+   "ffhhhh+~...X.~ff++++++ffff",
+   "fhhhh+~...+.~fw+.f+..ff...",
+   "fff..+.~...+~ff+fff+.f....",
+   "ff+++..~fff+~f+fff.+f.....",
+   "..Ffffff~fff+~+..ff.+++.f.",
+   "....ffff~fff+C...w....Cfff",
+   "....fffff~fff.~..f......ff",
+   "....fffff~f...~..f......f."
+  ],
+  "elevation": [
+   "00011000000000000000000000",
+   "00011000100000000000000000",
+   "00011000110000000000000000",
+   "00011011100000000000000000",
+   "00011101110000000000000000",
+   "00000011000000000000000000",
+   "00000001000000000000000000",
+   "00000000110000000000000000",
+   "00000000000000000000000000",
+   "00001000000000000000000000",
+   "00111100000000000000000000",
+   "01111000000000000000000000",
+   "00000000000000000000000000",
+   "00000000000000000000000000",
+   "00000000000000000000000000",
+   "00000000000000000000000000",
+   "00000000000000000000000000",
+   "00000000000000000000000000"
+  ],
+  "owners": [
+   "..........................",
+   "..........................",
+   "...........l......l.......",
+   "..........................",
+   "..........................",
+   "..........................",
+   "..a.......................",
+   "......................l...",
+   "............l.l...........",
+   "..........................",
+   "...........l..............",
+   "..........................",
+   "..........................",
+   "..........................",
+   "..a.......................",
+   ".............l........l...",
+   "..........................",
+   ".........................."
+  ],
+  "names": [
+   {
+    "col": 2,
+    "row": 6,
+    "name": "Belynichi"
+   },
+   {
+    "col": 2,
+    "row": 14,
+    "name": "Bobruisk Road"
+   },
+   {
+    "col": 11,
+    "row": 2,
+    "name": "Shklov"
+   },
+   {
+    "col": 12,
+    "row": 8,
+    "name": "Mogilev"
+   },
+   {
+    "col": 14,
+    "row": 8,
+    "name": "Lupolovo"
+   },
+   {
+    "col": 11,
+    "row": 10,
+    "name": "Buinichi Field"
+   },
+   {
+    "col": 13,
+    "row": 15,
+    "name": "Stary Bykhov"
+   },
+   {
+    "col": 22,
+    "row": 7,
+    "name": "Chausy"
+   },
+   {
+    "col": 22,
+    "row": 15,
+    "name": "Propoisk"
+   },
+   {
+    "col": 18,
+    "row": 2,
+    "name": "Gorki Road"
+   }
+  ],
+  "objectives": [
+   {
+    "col": 11,
+    "row": 2
+   },
+   {
+    "col": 12,
+    "row": 8
+   },
+   {
+    "col": 13,
+    "row": 15
+   },
+   {
+    "col": 22,
+    "row": 7
+   }
+  ]
+ },
+ "units": [
+  {
+   "type": "de_pz3h",
+   "col": 6,
+   "row": 13,
+   "faction": "axis",
+   "general": "gen_model"
+  },
+  {
+   "type": "de_pz3h",
+   "col": 7,
+   "row": 3,
+   "faction": "axis",
+   "general": "gen_guderian"
+  },
+  {
+   "type": "de_pz4f",
+   "col": 7,
+   "row": 14,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pz38t",
+   "col": 8,
+   "row": 2,
+   "faction": "axis"
+  },
+  {
+   "type": "de_sdkfz222",
+   "col": 8,
+   "row": 11,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 8,
+   "row": 7,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 9,
+   "row": 4,
+   "faction": "axis"
+  },
+  {
+   "type": "de_schuetzen",
+   "col": 9,
+   "row": 14,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pioniere",
+   "col": 9,
+   "row": 9,
+   "faction": "axis"
+  },
+  {
+   "type": "de_lefh18",
+   "col": 5,
+   "row": 8,
+   "faction": "axis"
+  },
+  {
+   "type": "de_lefh18",
+   "col": 6,
+   "row": 3,
+   "faction": "axis"
+  },
+  {
+   "type": "de_nebelwerfer",
+   "col": 5,
+   "row": 12,
+   "faction": "axis"
+  },
+  {
+   "type": "de_pak36",
+   "col": 8,
+   "row": 9,
+   "faction": "axis"
+  },
+  {
+   "type": "de_flak36",
+   "col": 4,
+   "row": 7,
+   "faction": "axis"
+  },
+  {
+   "type": "su_strelki",
+   "col": 12,
+   "row": 8,
+   "faction": "allies",
+   "general": "gen_romanov"
+  },
+  {
+   "type": "su_strelki",
+   "col": 11,
+   "row": 10,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 11,
+   "row": 2,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 13,
+   "row": 15,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 14,
+   "row": 5,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 15,
+   "row": 12,
+   "faction": "allies"
+  },
+  {
+   "type": "su_sapery",
+   "col": 14,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_45mm",
+   "col": 11,
+   "row": 6,
+   "faction": "allies"
+  },
+  {
+   "type": "su_45mm",
+   "col": 14,
+   "row": 14,
+   "faction": "allies"
+  },
+  {
+   "type": "su_m30",
+   "col": 16,
+   "row": 8,
+   "faction": "allies"
+  },
+  {
+   "type": "su_m30",
+   "col": 16,
+   "row": 4,
+   "faction": "allies"
+  },
+  {
+   "type": "su_ml20",
+   "col": 17,
+   "row": 11,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t26",
+   "col": 16,
+   "row": 14,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t26",
+   "col": 16,
+   "row": 2,
+   "faction": "allies"
+  },
+  {
+   "type": "su_t34",
+   "col": 18,
+   "row": 7,
+   "faction": "allies"
+  },
+  {
+   "type": "su_ba10",
+   "col": 19,
+   "row": 10,
+   "faction": "allies"
+  },
+  {
+   "type": "su_61k",
+   "col": 15,
+   "row": 9,
+   "faction": "allies"
+  },
+  {
+   "type": "su_strelki",
+   "col": 22,
+   "row": 7,
+   "faction": "allies"
+  }
+ ]
+}

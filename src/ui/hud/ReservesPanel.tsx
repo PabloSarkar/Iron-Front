@@ -25,7 +25,7 @@ export function ReservesPanel() {
               <div>
                 <div className="li-name">{sf ? sf.name : t.name}</div>
                 <div className="li-meta">
-                  {t.category} • HP {t.maxHp} • Atk {t.softAttack}/{t.hardAttack} • Def {t.defense} • Move {t.move}
+                  {t.role} • HP {t.maxHp} • Atk {t.softAttack}/{t.hardAttack} • Def {t.defense} • Move {t.move}
                 </div>
               </div>
               <Button disabled={fac.supply < r.cost || spots === 0 || !controller.isHumanTurn()} onClick={() => controller.setMode({ kind: 'deploy', reserveId: r.id })}>

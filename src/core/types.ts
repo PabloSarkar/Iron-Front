@@ -67,7 +67,7 @@ export interface GameMap {
 // ---------------------------------------------------------------- factions
 
 export type FactionId = 'axis' | 'allies';
-export type NationId = 'germany' | 'ussr' | 'usa' | 'uk';
+export type NationId = 'germany' | 'ussr' | 'usa' | 'uk' | 'romania';
 
 export interface FactionState {
   id: FactionId;
@@ -80,6 +80,8 @@ export interface FactionState {
   /** Hex keys temporarily revealed by recon until the faction's next turn. */
   reconRevealed: string[];
   reserves: ReserveEntry[];
+  /** Co-belligerent nations fighting in this faction (e.g. Romania alongside Germany). */
+  coNations?: NationId[];
 }
 
 export interface ReserveEntry {
@@ -106,7 +108,18 @@ export type UnitCategory =
 
 export interface UnitTypeDef {
   id: string;
+  /** Historical designation, e.g. "Panzer IV Ausf. F2". */
   name: string;
+  /** Nation that fielded this equipment. */
+  nation: NationId;
+  /** Short role description, e.g. "Medium tank". */
+  role: string;
+  /** Main armament / historical note shown in the unit panel. */
+  note: string;
+  /** Years in front-line service [from, to]. */
+  service: [number, number];
+  /** Art key for the vehicle/figure painter (see render/art/unitArt.ts). */
+  model: string;
   category: UnitCategory;
   movementClass: MovementClass;
   maxHp: number;
@@ -238,6 +251,8 @@ export interface GeneralState {
   assignedUnit?: string;
   /** Lost for this mission because their unit was destroyed. */
   retreated: boolean;
+  /** Faction this general serves in the current scenario. */
+  faction?: FactionId;
 }
 
 // ---------------------------------------------------------------- special forces
@@ -254,6 +269,8 @@ export interface SpecialForceDef {
   cost: number;
   /** Optional sprite override (e.g. a distinct heavy-tank silhouette). */
   sprite?: UnitTypeDef['sprite'];
+  /** Optional art model override (e.g. 'tiger1'). */
+  model?: string;
   badge: string;
 }
 
@@ -292,11 +309,19 @@ export interface ScenarioDef {
   subtitle: string;
   briefing: string;
   year: number;
+  /** Historical dates covered, shown in the briefing. */
+  date: string;
+  /** Ground cover used by the map painter. */
+  season: 'summer' | 'autumn' | 'winter';
+  /** Short historical note shown after the briefing. */
+  history?: string;
+  /** Settlement names painted as ruins (e.g. Stalingrad in late 1942). */
+  ruins?: string[];
   turnLimit: number;
   /** Turn thresholds for 3/2/1 star ratings. */
   starTurns: [number, number, number];
   playerFaction: FactionId;
-  factions: Record<FactionId, { nation: NationId; supply: number; reserves: ReserveEntry[]; generals: string[] }>;
+  factions: Record<FactionId, { nation: NationId; coNations?: NationId[]; supply: number; reserves: ReserveEntry[]; generals: string[] }>;
   weather: WeatherId[];
   map: {
     width: number;

@@ -1,11 +1,16 @@
 /** Generals: XP, levelling, skill-tree purchases and unit assignment. */
 import { BALANCE, GENERALS, SKILLS } from '../rules';
-import type { GameState, GeneralState } from '../types';
+import type { FactionId, GameState, GeneralState } from '../types';
 
-export function createGeneralState(id: string): GeneralState {
+export function createGeneralState(id: string, faction?: FactionId): GeneralState {
   const def = GENERALS[id];
   if (!def) throw new Error(`Unknown general: ${id}`);
-  return { id, level: 1, xp: 0, skillPoints: 1, skills: { ...def.startingSkills }, retreated: false };
+  return { id, level: 1, xp: 0, skillPoints: 1, skills: { ...def.startingSkills }, retreated: false, faction };
+}
+
+/** Generals of a faction in the current scenario. */
+export function factionGenerals(state: GameState, faction: FactionId): GeneralState[] {
+  return Object.values(state.generals).filter((g) => (g.faction ? g.faction === faction : GENERALS[g.id]?.nation === state.factions[faction].nation));
 }
 
 /** Adds XP; returns the number of levels gained. */

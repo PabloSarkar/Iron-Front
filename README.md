@@ -48,4 +48,15 @@ synced when Steam becomes available.
 - **Tactical AI:** utility scoring of every reachable hex × attack option (damage trade, cover, threat, flanking, objectives, supply, general preservation), stance-aware (attack/defend), plus strategic spending.
 - **Fog of war**, recon flights, weather (clear/overcast/rain/snow/fog) affecting movement, vision, damage and air operations.
 
+## Historical content
+
+Iron Front's armies, commanders and battles are historical:
+
+- **Scenarios:** *The Dnieper Line* (Mogilev, July 1941: Panzergruppe 2 against the Soviet Western Front) and *Operation Uranus* (Don bend, November 1942: the Soviet encirclement of the German 6th Army through the Romanian 3rd and 4th Armies).
+- **Units:** 66 nation-specific types (Germany, Romania, USSR, USA, UK), from the Panzer 38(t) and T-26 to the Tiger I, ML-20 and BM-13. Each type carries its real service dates, and the scenario generator rejects anything not yet in service on the battle's date.
+- **Generals:** 15 real commanders at the rank and command they held at the time (Guderian, Model, Paulus, Hoth, Dumitrescu, Timoshenko, Vatutin, Rokossovsky, Yeryomenko and others). A general may only lead units of their own nation; Romania fights as a co-belligerent on the Axis side.
+- **Special forces:** historical formations such as s.Pz.Abt. 502, the Brandenburgers and Filippov's forward detachment at Kalach.
+
+Visuals are painted procedurally at load time: a single seamless terrain map with relief shading, meandering rivers, curved roads, field systems, forests and Eastern European villages with Orthodox churches, plus per-model vehicle and soldier art in period paint, national markings and winter whitewash.
+
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the codebase layout.

@@ -1,4 +1,4 @@
-import { canLearnSkill } from '../../core/generals/generals';
+import { canLearnSkill, factionGenerals } from '../../core/generals/generals';
 import { BALANCE, GENERALS, SKILLS, unitType } from '../../core/rules';
 import { controller } from '../../state/GameController';
 import { useStore } from '../../state/store';
@@ -13,8 +13,7 @@ export function GeneralsPanel() {
   const st = controller.state;
   if (!st) return null;
   const me = controller.humanFaction() ?? st.activeFaction;
-  const nation = st.factions[me].nation;
-  const roster = Object.values(st.generals).filter((g) => GENERALS[g.id]?.nation === nation);
+  const roster = factionGenerals(st, me);
   const cur = roster.find((g) => g.id === focus) ?? roster[0];
   const def = cur ? GENERALS[cur.id] : undefined;
   const myTurn = controller.isHumanTurn() && st.activeFaction === me;

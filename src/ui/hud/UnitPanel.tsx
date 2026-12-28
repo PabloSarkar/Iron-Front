@@ -10,6 +10,8 @@ import { useStore } from '../../state/store';
 import { Button } from '../components/Button';
 import { Portrait, Stars } from '../components/Portrait';
 
+const NATION_ADJ = { germany: 'German', ussr: 'Soviet', usa: 'American', uk: 'British', romania: 'Romanian' } as const;
+
 export function UnitPanel() {
   useStore((s) => s.rev);
   const selected = useStore((s) => s.selectedUnit);
@@ -50,7 +52,7 @@ export function UnitPanel() {
           <div className="up-name">{sf ? sf.name : t.name}</div>
           <div className="up-type">
             {sf ? `${t.name} • ` : ''}
-            {u.faction === 'axis' ? 'Axis' : 'Allied'} {t.category}
+            {NATION_ADJ[t.nation]} {t.role.toLowerCase()}
           </div>
         </div>
         {selected === u.id && (
@@ -59,6 +61,7 @@ export function UnitPanel() {
           </button>
         )}
       </div>
+      <div className="up-note">{t.note}</div>
       <div className="up-bars">
         <div className="hp-bar">
           <div className="hp-fill" style={{ width: `${(u.hp / max) * 100}%` }} />

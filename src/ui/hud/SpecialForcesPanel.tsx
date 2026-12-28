@@ -10,9 +10,9 @@ export function SpecialForcesPanel() {
   const st = controller.state;
   if (!st || !selected || !st.units[selected]) return null;
   const u = st.units[selected];
-  const fac = st.factions[u.faction];
-  const cat = unitType(u.type).category;
-  const options = Object.values(SPECIAL_FORCES).filter((s) => (s.nation === 'any' || s.nation === fac.nation) && s.attachTo.includes(cat));
+  const ut = unitType(u.type);
+  const cat = ut.category;
+  const options = Object.values(SPECIAL_FORCES).filter((s) => (s.nation === 'any' || s.nation === ut.nation) && s.attachTo.includes(cat));
   return (
     <div className="modal-backdrop" onClick={() => set({ panel: null })}>
       <div className="panel list-panel" onClick={(e) => e.stopPropagation()}>
@@ -28,7 +28,7 @@ export function SpecialForcesPanel() {
               <div className="li-meta">{sf.description}</div>
             </div>
             <Button
-              disabled={fac.supply < sf.cost || !controller.isHumanTurn()}
+              disabled={st.factions[u.faction].supply < sf.cost || !controller.isHumanTurn()}
               onClick={() => {
                 set({ panel: null });
                 void controller.exec({ type: 'attachSpecialForce', unitId: u.id, specialForceId: sf.id });

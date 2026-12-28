@@ -44,9 +44,15 @@ engine (movement interpolation, recoil, muzzle flashes, shell arcs, tracers,
 explosions, floating numbers, screen shake, air raids, radar sweeps), then
 re-syncs to the authoritative state.
 
-- `layout.ts` — 2.5D projection (tilted plane + elevation offset) and elevation-aware picking.
-- `art/terrainArt.ts` — procedural painted tiles cached by terrain/variant/neighbour mask (rivers, roads and coasts connect). Replace with painted PNGs via `TERRAIN_OVERRIDES`.
-- `art/unitArt.ts` — multi-part unit sprites (hull, turret/gun pivot, muzzle point).
+- `layout.ts` — tilted-plane projection and picking. Elevation is shown by hillshade, not by raising hexes (`ELEV_H = 0`).
+- `art/mapPainter.ts` — paints the whole battlefield once per scenario with Canvas 2D, deterministically from the scenario seed and season:
+  1. a low-resolution per-pixel pass (noise-warped terrain classes, blurred colours, hillshade from a blurred elevation field, soft water mask);
+  2. vector passes for field parcels, marsh, river splines, roads (from the road graph, smoothed with Catmull-Rom), craters and trenches;
+  3. depth-sorted drawables: tree sprites, villages (izbas along streets, churches with onion domes), factories, bridges and bunkers;
+  4. colour grading.
+  It returns a land canvas with water cut out, plus a water canvas that `TerrainLayer` draws underneath with the animated water filter. Large canvases are split into tiles of at most 2048 px.
+- `art/noise.ts` — hash/value noise, fBm, seeded PRNG, separable box blur and colour helpers.
+- `art/unitArt.ts` — per-model painted unit art. Each `UnitTypeDef.model` maps to a parametric spec (tracked: hull, suspension type, turret shape, mantlet, gun and muzzle brake; wheeled; towed gun; ship; infantry squad). Specs are painted once per nation and season and cached as textures, with metal shading, period paint, national markings, weathering and winter whitewash. Sprites keep the `root → body → hull / gun` hierarchy with a muzzle point for recoil and muzzle-flash effects.
 - `layers/` — Terrain (with animated water shader), Overlay (highlights, path, fog), Units, FX, Weather.
 - `fx/` — tween engine, pooled particle system, water GLSL filter.
 
@@ -65,7 +71,8 @@ in the desktop build, and fall back to localStorage and browser APIs on the web.
 
 All game content is data:
 
-- Add units in `src/data/units.json`, generals in `generals.json`, skills in `skills.json`, special forces in `specialForces.json`.
+- Add units in `src/data/units.json`, generals in `generals.json`, skills in `skills.json`, special forces in `specialForces.json`. Every unit type names its `nation`, `role`, `service` years and art `model`; generals name their `nation` and may only command units of it.
+- `scripts/gen-maps.ts` validates each scenario: every unit must be in service on the scenario date, belong to its side's nation (or a listed co-belligerent), and be led only by a general of that nation.
 - Scenarios: edit `scripts/gen-maps.ts` (designer-placed cities, rivers, forces + procedural terrain) and run `npm run gen:maps`; the JSON in `src/data/scenarios/` can then be hand-edited.
 - Mods/DLC can call `registerContent()` at startup.
 

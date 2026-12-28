@@ -9,7 +9,8 @@ import { maxHpOf } from '../../core/combat/combat';
 import { moraleState } from '../../core/morale/morale';
 import { SPECIAL_FORCES, unitType } from '../../core/rules';
 import type { GameState, MoraleState, Unit } from '../../core/types';
-import { buildUnitSprite, NATION_PALETTE, type UnitSprite } from '../art/unitArt';
+import { SCENARIOS } from '../../data/scenarios';
+import { buildUnitSprite, unitBasePlate, type UnitSprite } from '../art/unitArt';
 import { hexToWorldOnMap } from '../layout';
 
 const MORALE_COLOR: Record<MoraleState, number> = { high: 0x63d46b, normal: 0xe8d36a, low: 0xe58a3a, chaos: 0xd8332a };
@@ -27,17 +28,14 @@ export class UnitView {
   constructor(
     readonly id: string,
     readonly unit: Unit,
-    nation: Parameters<typeof buildUnitSprite>[1],
     readonly faction: Unit['faction'],
     state: GameState,
   ) {
     const t = unitType(unit.type);
     const sf = unit.specialForceId ? SPECIAL_FORCES[unit.specialForceId] : undefined;
-    this.sprite = buildUnitSprite(t, nation, sf?.sprite);
-    const plate = new Graphics()
-      .ellipse(0, 3, 26, 9)
-      .fill({ color: NATION_PALETTE[nation].plate, alpha: 0.55 })
-      .stroke({ width: 1.5, color: faction === 'axis' ? 0x9fb4cc : 0xe0645a, alpha: 0.9 });
+    const season = SCENARIOS[state.scenarioId]?.season ?? 'summer';
+    this.sprite = buildUnitSprite(t, { season, model: sf?.model });
+    const plate = unitBasePlate(t.nation, faction);
     this.container.addChild(plate, this.sprite.root, this.bar, this.badges);
     this.maxHp = maxHpOf(state, unit);
     this.hpShown = unit.hp;
@@ -64,9 +62,10 @@ export class UnitView {
     const mx = s.gun.x + Math.cos(ang) * s.muzzle.x - Math.sin(ang) * s.muzzle.y;
     const my = s.gun.y + Math.sin(ang) * s.muzzle.x + Math.cos(ang) * s.muzzle.y;
     const flip = this.facingLeft ? -1 : 1;
+    const k = s.root.scale.y;
     return {
-      x: this.container.x + mx * flip,
-      y: this.container.y + my,
+      x: this.container.x + (s.body.x + mx * flip) * k,
+      y: this.container.y + (s.body.y + my) * k,
       dir: this.facingLeft ? Math.PI - ang : ang,
     };
   }
@@ -126,8 +125,14 @@ export class UnitLayer {
     for (const u of Object.values(state.units)) {
       seen.add(u.id);
       let v = this.views.get(u.id);
+      if (v && v.unit.specialForceId !== u.specialForceId) {
+        // A special force can re-equip the unit (e.g. Tigers): rebuild its art.
+        v.container.destroy({ children: true });
+        this.views.delete(u.id);
+        v = undefined;
+      }
       if (!v) {
-        v = new UnitView(u.id, u, state.factions[u.faction].nation, u.faction, state);
+        v = new UnitView(u.id, u, u.faction, state);
         this.views.set(u.id, v);
         this.container.addChild(v.container);
       }

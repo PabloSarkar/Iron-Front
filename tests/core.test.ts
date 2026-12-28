@@ -7,16 +7,17 @@ import { computeReach } from '../src/core/units/movement';
 import { moraleState } from '../src/core/morale/morale';
 import { grantGeneralXp } from '../src/core/generals/generals';
 import { SCENARIOS } from '../src/data/scenarios';
+import { GENERALS, SPECIAL_FORCES, UNIT_TYPES } from '../src/core/rules';
 import type { GameState, ScenarioDef } from '../src/core/types';
 
-const ironbridge = SCENARIOS.ironbridge as ScenarioDef;
+const dnieper = SCENARIOS.dnieper_1941 as ScenarioDef;
 
 /** Small open-field sandbox scenario for focused rule tests. */
 function sandbox(): { state: GameState; scen: ScenarioDef } {
   const W = 10;
   const H = 8;
   const scen: ScenarioDef = {
-    ...ironbridge,
+    ...dnieper,
     id: 'sandbox',
     units: [],
     map: {
@@ -56,8 +57,8 @@ describe('hex math', () => {
 describe('combat', () => {
   it('scales damage with attacker HP', () => {
     const { state } = sandbox();
-    const a = spawnUnit(state, 'rifle_infantry', 'axis', offsetToAxial(3, 3));
-    const d = spawnUnit(state, 'rifle_infantry', 'allies', offsetToAxial(4, 3));
+    const a = spawnUnit(state, 'de_schuetzen', 'axis', offsetToAxial(3, 3));
+    const d = spawnUnit(state, 'su_strelki', 'allies', offsetToAxial(4, 3));
     const full = previewAttack(state, a, d).damage;
     a.hp = 30;
     const weak = previewAttack(state, a, d).damage;
@@ -67,9 +68,9 @@ describe('combat', () => {
 
   it('artillery at range draws no counterattack; melee does', () => {
     const { state } = sandbox();
-    const art = spawnUnit(state, 'field_howitzer', 'axis', offsetToAxial(2, 3));
-    const inf = spawnUnit(state, 'rifle_infantry', 'axis', offsetToAxial(4, 4));
-    const def = spawnUnit(state, 'rifle_infantry', 'allies', offsetToAxial(4, 3));
+    const art = spawnUnit(state, 'de_lefh18', 'axis', offsetToAxial(2, 3));
+    const inf = spawnUnit(state, 'de_schuetzen', 'axis', offsetToAxial(4, 4));
+    const def = spawnUnit(state, 'su_strelki', 'allies', offsetToAxial(4, 3));
     expect(hexDistance(art.pos, def.pos)).toBe(2);
     expect(canAttackFrom(state, art, def)).toBe(true);
     expect(previewAttack(state, art, def).counterDamage).toBe(0);
@@ -78,10 +79,10 @@ describe('combat', () => {
 
   it('flanking increases damage', () => {
     const { state } = sandbox();
-    const a = spawnUnit(state, 'rifle_infantry', 'axis', offsetToAxial(3, 3));
-    const d = spawnUnit(state, 'rifle_infantry', 'allies', offsetToAxial(4, 3));
+    const a = spawnUnit(state, 'de_schuetzen', 'axis', offsetToAxial(3, 3));
+    const d = spawnUnit(state, 'su_strelki', 'allies', offsetToAxial(4, 3));
     const before = previewAttack(state, a, d).damage;
-    spawnUnit(state, 'rifle_infantry', 'axis', offsetToAxial(5, 3));
+    spawnUnit(state, 'de_schuetzen', 'axis', offsetToAxial(5, 3));
     const after = previewAttack(state, a, d);
     expect(after.flankers).toBe(1);
     expect(after.damage).toBeGreaterThan(before);
@@ -98,8 +99,8 @@ describe('combat', () => {
 describe('movement', () => {
   it('stops at enemy zone of control', () => {
     const { state } = sandbox();
-    const a = spawnUnit(state, 'light_tank', 'axis', offsetToAxial(1, 4));
-    spawnUnit(state, 'rifle_infantry', 'allies', offsetToAxial(4, 4));
+    const a = spawnUnit(state, 'de_pz38t', 'axis', offsetToAxial(1, 4));
+    spawnUnit(state, 'su_strelki', 'allies', offsetToAxial(4, 4));
     const reach = computeReach(state, a);
     // Hex adjacent to the enemy is reachable, but nothing beyond the enemy on the same row.
     expect(reach.has(hexKey(offsetToAxial(3, 4)))).toBe(true);
@@ -109,10 +110,46 @@ describe('movement', () => {
 
 describe('generals', () => {
   it('levels up and gains skill points', () => {
-    const g = { id: 'gen_adler', level: 1, xp: 0, skillPoints: 0, skills: {}, retreated: false };
+    const g = { id: 'gen_guderian', level: 1, xp: 0, skillPoints: 0, skills: {}, retreated: false };
     expect(grantGeneralXp(g, 350)).toBe(2);
     expect(g.level).toBe(3);
     expect(g.skillPoints).toBe(2);
+  });
+});
+
+describe('historical content', () => {
+  it('every unit type belongs to a nation and has art and service dates', () => {
+    for (const t of Object.values(UNIT_TYPES)) {
+      expect(['germany', 'ussr', 'usa', 'uk', 'romania']).toContain(t.nation);
+      expect(t.model.length).toBeGreaterThan(0);
+      expect(t.service[0]).toBeLessThanOrEqual(t.service[1]);
+    }
+  });
+  it('scenarios only field equipment in service, from the right nations', () => {
+    for (const s of Object.values(SCENARIOS)) {
+      const nations = (f: 'axis' | 'allies') => [s.factions[f].nation, ...(s.factions[f].coNations ?? [])];
+      for (const u of s.units) {
+        const t = UNIT_TYPES[u.type];
+        expect(t, u.type).toBeDefined();
+        expect(nations(u.faction)).toContain(t.nation);
+        expect(s.year).toBeGreaterThanOrEqual(t.service[0]);
+        expect(s.year).toBeLessThanOrEqual(t.service[1]);
+        if (u.general) expect(GENERALS[u.general].nation).toBe(t.nation);
+        if (u.specialForce) expect([t.nation, 'any']).toContain(SPECIAL_FORCES[u.specialForce].nation);
+      }
+    }
+  });
+  it('generals only command units of their own nation', () => {
+    const scen = SCENARIOS.uranus_1942 as ScenarioDef;
+    const state = createGame(scen, { seed: 3 });
+    state.activeFaction = 'axis';
+    const german = Object.values(state.units).find((u) => u.faction === 'axis' && UNIT_TYPES[u.type].nation === 'germany' && !u.generalId)!;
+    const romanian = Object.values(state.units).find((u) => u.faction === 'axis' && UNIT_TYPES[u.type].nation === 'romania' && !u.generalId)!;
+    state.generals.gen_dumitrescu.assignedUnit = undefined;
+    const bad = applyCommand(state, { type: 'assignGeneral', generalId: 'gen_dumitrescu', unitId: german.id }, scenarioRef(scen));
+    expect(bad.ok).toBe(false);
+    const good = applyCommand(state, { type: 'assignGeneral', generalId: 'gen_dumitrescu', unitId: romanian.id }, scenarioRef(scen));
+    expect(good.ok).toBe(true);
   });
 });
 

@@ -342,7 +342,8 @@ function strategicCommand(state: GameState, faction: FactionId, acted: Set<strin
     for (const u of Object.values(state.units)) {
       if (u.faction !== faction || u.specialForceId || u.moved || u.attacked || !u.inSupply) continue;
       const cat = unitType(u.type).category;
-      const sf = Object.values(SPECIAL_FORCES).find((s) => (s.nation === fac.nation || s.nation === 'any') && s.attachTo.includes(cat));
+      const nat = unitType(u.type).nation;
+      const sf = Object.values(SPECIAL_FORCES).find((s) => (s.nation === nat || s.nation === 'any') && s.attachTo.includes(cat));
       if (sf && fac.supply - sf.cost > 250 && !acted.has(`sf${u.id}`)) {
         acted.add(`sf${u.id}`);
         return { type: 'attachSpecialForce', unitId: u.id, specialForceId: sf.id };

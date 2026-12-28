@@ -8,7 +8,8 @@ import type { GameMap } from '../core/types';
 
 export const HEX_SIZE = 44;
 export const TILT = 0.72;
-export const ELEV_H = 13;
+/** Elevation is shown by relief shading on the painted map, not by raising hexes. */
+export const ELEV_H = 0;
 export const HEX_W = Math.sqrt(3) * HEX_SIZE;
 export const HEX_H = 2 * HEX_SIZE * TILT;
 
